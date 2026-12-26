@@ -1,0 +1,32 @@
+name: Build Tripods Mod
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Extract project
+        run: |
+          mkdir source
+          unzip -q "$(find . -maxdepth 1 -iname '*.zip' -print -quit)" -d source
+
+      - name: Build mod
+        run: |
+          cd source/tripods_forge_1_20_1
+          gradle --no-daemon build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Tripods-Mod
+          path: source/tripods_forge_1_20_1/build/libs/*.jar
