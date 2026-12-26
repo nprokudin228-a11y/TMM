@@ -26,6 +26,10 @@ jobs:
           mkdir source
           unzip -q "$(find . -maxdepth 1 -iname '*.zip' -print -quit)" -d source
 
+      - name: Fix Forge 1.20.1 spawn event name
+        run: |
+          sed -i 's/RegisterSpawnPlacementsEvent/SpawnPlacementRegisterEvent/g' source/tripods_forge_1_20_1/src/main/java/com/example/tripods/CommonEvents.java
+
       - name: Build mod
         run: |
           cd source/tripods_forge_1_20_1
